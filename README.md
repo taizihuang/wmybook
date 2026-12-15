@@ -10,7 +10,7 @@ Google Drive 下载地址：https://drive.google.com/drive/folders/1eLq7tAwzfFbf
 
 内容改动：
 - 《文集》更新到 2026-12
-- 《访谈》更新到 2025-12
+- 《访谈》更新到 2026-12
 
 ### v0.3.0
 
