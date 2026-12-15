@@ -6,6 +6,12 @@ Google Drive 下载地址：https://drive.google.com/drive/folders/1eLq7tAwzfFbf
 1. 提 issue (https://github.com/taizihuang/wmybook/issues)
 2. Google Drive 中的《勘误说明》
 
+### v0.4.0
+
+内容改动：
+- 《文集》更新到 2026-12
+- 《访谈》更新到 2025-12
+
 ### v0.3.0
 
 内容改动：

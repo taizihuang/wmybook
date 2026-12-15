@@ -1,5 +1,6 @@
 import pandas as pd
 import json
+import re
 
 with open("version", "r") as f:
     version = f.read().replace("\n","")
@@ -42,28 +43,7 @@ rep_list = [('&lt;','<'), ('&gt;','>'), ('&amp;','&'),
 ('%','\\%'), ('$','\\$'), ('&','\\&'),('#','\\#'), ('^','\\^'), ('_','\\_'), ('===','='),
 ('<h2>','\\section{\\ \\ \\ \\ '), ('</h2>','\\ \\ \\ \\ }'), ('≈', '$\\approx$')]
 
-def extract(response):
-    doc = response.decode("utf8")
-    string_left = '"chunk":[{'
-    string_right = '},{'
-    len_left = len(string_left)-2
-    text = ''
-    while string_left in doc:
-        loc1 = doc.index(string_left)
-        loc2 = doc[loc1:].index(string_right)
-        doc_dict = json.loads(doc[loc1+len_left:loc1+loc2] + '}]')
-        loc_idx = 0
-        if 's' not in doc_dict[0]:
-            loc3 = doc[loc1+loc2+2:].index(string_right)
-            doc_dict = json.loads(doc[loc1+len_left:loc1+loc2+2+loc3] + '}]')
-            loc_idx = 1
-            if 's' not in doc_dict[1]:
-                loc4 = doc[loc1+loc2+2+loc3+2:].index(string_right)
-                doc_dict = json.loads(doc[loc1+len_left:loc1+loc2+loc3+2+loc4+2] + '}]')
-                loc_idx = 2
-        text += doc_dict[loc_idx]['s']
-        doc = doc[loc1+loc2+2:]
-    return text
+from transcript_print import extract
 
 data_dir = './data'
 
@@ -95,12 +75,17 @@ for idx in df.index:
     title = f"\\href{{{url}}}{{{title_str}}}"
     for rep in rep_list:
         text = text.replace(*rep)
+    text = re.sub(r"<a href=(.*?) style.*?>(.*?)<\/a>",
+                  r'\\href{\1}{\2}', text)
     
+    text = re.sub(r'<img src=(.*)>',
+                  r'\\begin{figure}[h]\\centering\\includegraphics[width = 0.9\\linewidth]{\1}\\end{figure}',
+                  text)
     content += f"\\pagebreak\n\\section{{{title}}}\n\\subsection{{{date}}}\n"
     content += text.replace('\n','\n\n')
     content
 
 content += '\n \\end{document}'
 
-with open(f'transcript_{version}_singleColumn.tex','w',encoding='utf8') as f:
+with open(f'transcript_{version}_epub.tex','w',encoding='utf8') as f:
     f.write(content)

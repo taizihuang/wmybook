@@ -1,10 +1,12 @@
 import pandas as pd
 import re, json
+from bs4 import BeautifulSoup
 
 class Book:
     def __init__(self, articleFile, commentFile, ver=''):
         self.article = pd.read_pickle(articleFile) 
-        self.comment = pd.read_pickle(commentFile)
+        df_comment = pd.read_pickle(commentFile)
+        self.comment = df_comment.loc[~((df_comment["reply"] == "") & (df_comment["deleted"] == True))]
         self.title = "王孟源文集"
         self.version = ver
         with open('errata.json', 'r', encoding='utf8') as f:
@@ -79,6 +81,15 @@ class Book:
         title = f"\\href{{https://wmyblog.site/html/{art_id}.html}}{{{df.title}}}"
         date = df.art_date.strftime('%Y-%m-%d %H:%M')
         post = df.post
+        doc = BeautifulSoup(post, features="lxml")
+        for img in doc.find_all("img"):
+            if img.has_attr("src"):
+                src = img.attrs['src'].replace('\r','').replace('\n','')
+                imgID = src.split('/')[-1]
+                img.attrs['src'] = f"./img/{imgID}"
+        post = str(doc)
+        post = post.replace("<html>", "").replace("</html>", "")
+        post = post.replace("<body>", "").replace("</body>", "")
 
         #header
         post = f"\n\\twocolumn[\\begin{{@twocolumnfalse}}\n\\section{{{title}}}\n\\subsection{{ \\break {date}}}\n\\end{{@twocolumnfalse}}]" + post
@@ -111,6 +122,7 @@ class Book:
         # post = re.sub(r'\\href{(.*?)}{http(.*?)\\footnote{.*?}}}',r'\\href{\1}{链接\\footnote{\\url{\1}}}',post)
         post = re.sub(r'<a href="(.*?)">',r'\\href{\1}{链接\\footnote{\\url{\1}}}',post)
         post = re.sub(r'}{(http.?:.*)\\footnote',r'}{链接\\footnote',post)
+        post = post.replace("</a>", "")
 
         #image
         matches = re.findall('<img .*src="(.*)".*\\/>',post)
@@ -182,7 +194,6 @@ class Book:
         return content
 
 
-
     def export(self, skip_list=[]):
         content = self.header()
         for id in self.article.id[::-1]:
@@ -199,7 +210,5 @@ class Book:
 if __name__ == "__main__":
     with open("version", "r") as f:
         version = f.read().replace("\n","")
-    skip_list = ['180085085', '178109529', '177490083', '177276403', '168244348']
-    Book('./data/article_full.pkl', './data/comment_full.pkl', version).export(skip_list)    
-
-
+    skip_list = ['191959809','180085085', '178109529', '177490083', '177276403', '168244348']
+    Book('./data/article.pkl', './data/comment.pkl', version).export(skip_list)    

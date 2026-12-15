@@ -1,5 +1,6 @@
 import pandas as pd
 import json
+import re
 
 with open("version", "r") as f:
     version = f.read().replace("\n","")
@@ -43,9 +44,9 @@ rep_list = [('&lt;','<'), ('&gt;','>'), ('&amp;','&'),
 ('%','\\%'), ('$','\\$'), ('&','\\&'),('#','\\#'), ('^','\\^'), ('_','\\_'), ('===','='),
 ('<h2>','\\section{\\ \\ \\ \\ '), ('</h2>','\\ \\ \\ \\ }'), ('≈', '$\\approx$')]
 
-def extract(response):
-    doc = response.decode("utf8")
-    string_left = '"chunk":[{'
+def extract(content):
+    doc = content.decode("utf8")
+    string_left = '"commands":[{'
     string_right = '},{'
     len_left = len(string_left)-2
     text = ''
@@ -62,7 +63,8 @@ def extract(response):
                 loc4 = doc[loc1+loc2+2+loc3+2:].index(string_right)
                 doc_dict = json.loads(doc[loc1+len_left:loc1+loc2+loc3+2+loc4+2] + '}]')
                 loc_idx = 2
-        text += doc_dict[loc_idx]['s']
+        if 's' in doc_dict[loc_idx]:
+            text += doc_dict[loc_idx]['s']
         doc = doc[loc1+loc2+2:]
     return text
 
@@ -96,9 +98,15 @@ for idx in df.index:
     title = f"\\href{{{url}}}{{{title_str}}}"
     for rep in rep_list:
         text = text.replace(*rep)
+    text = re.sub(r"<a href=(.*?) style.*?>(.*?)<\/a>",
+                  r'\\href{\1}{\2\\footnote{\\url{\1}}}',
+                  text)
+    text = re.sub(r'<img src=(.*)>',
+                  r'\\begin{figure}[h]\\centering\\includegraphics[width = 0.9\\linewidth]{\1}\\end{figure}',
+                  text)
     
     content += f"\\twocolumn[\\begin{{@twocolumnfalse}}\n\\section{{{title}}}\n\\subsection{{{date}}}\n\\end{{@twocolumnfalse}}]"
-    content += text.replace('\n','\n\n')
+    content += text.replace('\n','\n\n').replace(r"https://latex.codecogs.com/svg.image?\&space;\frac{\pi\^3}{32} style=display:math", "")
     content
 
 content += '\n \\end{document}'
