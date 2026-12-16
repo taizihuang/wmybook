@@ -1,0 +1,4 @@
+# Hand-built covers; the repository-wide *.pdf rule is meant for build output.
+!truth-and-logic_essays.pdf
+!truth-and-logic_interviews.pdf
+!print/*.pdf
