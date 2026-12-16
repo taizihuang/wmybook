@@ -5,9 +5,6 @@
             "(r'<em>', '')",
             "(r'</em>', '')"
         ],
-        "171980706": [
-            "(r'正式終結}}}', r'正式終結}')"
-        ],
         "142302095": [
             "(r'<table .*?>((\\\n|.)*)<\\\/table>', r'\\\\begin{figure}[h]\\\\centering\\\\includegraphics[width = 1\\\\linewidth]{./img/table.png}\\\\end{figure}')"
         ],

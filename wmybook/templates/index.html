@@ -1,0 +1,1593 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="王孟源《文集》与《访谈》：文章、后注、访谈、留言与回复的年度统计索引。">
+  <title>王孟源《文集》与《访谈》 · 年度数据索引</title>
+  <link rel="canonical" href="https://book.wmyblog.site/">
+  <script>
+    (function () {
+      var saved = null;
+      try {
+        saved = localStorage.getItem('wmybook-theme');
+      } catch (error) {}
+      var prefersDark = window.matchMedia
+        && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = saved === 'dark' || saved === 'light'
+        ? saved
+        : (prefersDark ? 'dark' : 'light');
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f0e7;
+      --surface: #fffdf7;
+      --surface-2: #faf6ec;
+      --ink: #1c292f;
+      --muted: #5d6a70;
+      --line: #ddd6c7;
+      --line-strong: #c7bda9;
+      --hover: rgba(36, 64, 82, 0.055);
+      --band: rgba(46, 91, 126, 0.075);
+      --series-articles: #315f8c;
+      --series-annotations: #b07c30;
+      --series-transcripts: #7b5ca7;
+      --series-comments: #2f7b61;
+      --series-replies: #a74f3c;
+      --tooltip-bg: #1d2a30;
+      --tooltip-ink: #f7f2e7;
+      --shadow-sm: 0 1px 2px rgba(34, 39, 42, 0.04), 0 8px 22px rgba(34, 39, 42, 0.045);
+      --shadow: 0 1px 2px rgba(34, 39, 42, 0.04), 0 14px 40px rgba(34, 39, 42, 0.055);
+      --font-sans: "Inter", "Helvetica Neue", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --font-serif: "Iowan Old Style", "Palatino Linotype", "Noto Serif SC", "Songti SC", "SimSun", serif;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #11171b;
+      --surface: #192127;
+      --surface-2: #151d22;
+      --ink: #e9e4d8;
+      --muted: #9aa7ad;
+      --line: #2b363e;
+      --line-strong: #3e4b54;
+      --hover: rgba(181, 210, 228, 0.06);
+      --band: rgba(137, 184, 226, 0.10);
+      --series-articles: #88b7e2;
+      --series-annotations: #e2b36b;
+      --series-transcripts: #b7a0df;
+      --series-comments: #7cc6a8;
+      --series-replies: #e58e76;
+      --tooltip-bg: #f5f0e5;
+      --tooltip-ink: #1b252a;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25), 0 10px 28px rgba(0, 0, 0, 0.18);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 18px 48px rgba(0, 0, 0, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(1100px 560px at 88% -8%, rgba(177, 124, 48, 0.10), transparent 62%),
+        radial-gradient(900px 520px at -8% 8%, rgba(49, 95, 140, 0.08), transparent 58%),
+        var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    :root[data-theme="dark"] body {
+      background:
+        radial-gradient(1100px 560px at 88% -8%, rgba(226, 179, 107, 0.08), transparent 62%),
+        radial-gradient(900px 520px at -8% 8%, rgba(136, 183, 226, 0.08), transparent 58%),
+        var(--bg);
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--series-articles);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -60px;
+      z-index: 100;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: var(--bg);
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .wrap {
+      width: min(1160px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+      background: color-mix(in srgb, var(--bg) 87%, transparent);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-block: 13px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+      text-decoration: none;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      flex: 0 0 auto;
+      border-radius: 12px;
+      background: var(--ink);
+      color: var(--bg);
+      font-family: var(--font-serif);
+      font-size: 21px;
+      line-height: 1;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .brand-copy strong {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      letter-spacing: 0.1em;
+    }
+
+    .brand-copy span {
+      color: var(--muted);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex: 0 0 auto;
+    }
+
+    .nav-link {
+      padding: 8px 10px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      text-decoration: none;
+    }
+
+    .nav-link:hover {
+      background: var(--hover);
+      color: var(--ink);
+    }
+
+    .icon-button {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .icon-button:hover {
+      background: var(--hover);
+    }
+
+    .theme-icon {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .theme-icon-moon {
+      display: none;
+    }
+
+    :root[data-theme="dark"] .theme-icon-sun {
+      display: none;
+    }
+
+    :root[data-theme="dark"] .theme-icon-moon {
+      display: block;
+    }
+
+    .hero {
+      max-width: 860px;
+      padding: clamp(58px, 9vw, 112px) 0 clamp(34px, 5vw, 58px);
+    }
+
+    .eyebrow,
+    .kicker {
+      margin: 0;
+      color: var(--series-annotations);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin: 18px 0 18px;
+      font-family: var(--font-serif);
+      font-size: clamp(2.7rem, 6.7vw, 5.2rem);
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      line-height: 1.04;
+      text-wrap: balance;
+    }
+
+    .lede {
+      max-width: 720px;
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.55vw, 1.16rem);
+      line-height: 1.85;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.76rem;
+      letter-spacing: 0.02em;
+    }
+
+    .cover-showcase {
+      margin: 0 0 28px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .cover-showcase img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cover-showcase figcaption {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px 12px;
+      padding: 13px 20px 15px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .cover-showcase .kicker {
+      flex: 0 0 auto;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .s-articles { --series-color: var(--series-articles); }
+    .s-annotations { --series-color: var(--series-annotations); }
+    .s-transcripts { --series-color: var(--series-transcripts); }
+    .s-comments { --series-color: var(--series-comments); }
+    .s-replies { --series-color: var(--series-replies); }
+
+    .series-dot {
+      display: inline-block;
+      width: 0.56rem;
+      height: 0.56rem;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: var(--series-color);
+    }
+
+    .stat-card {
+      position: relative;
+      overflow: hidden;
+      padding: 21px 20px 18px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-card::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--series-color);
+      content: "";
+    }
+
+    .stat-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      white-space: nowrap;
+    }
+
+    .stat-en {
+      margin-left: auto;
+      opacity: 0.68;
+      font-size: 0.62rem;
+      letter-spacing: 0.13em;
+    }
+
+    .stat-value {
+      margin-top: 13px;
+      font-family: var(--font-serif);
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+    }
+
+    .stat-meta {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 0.79rem;
+    }
+
+    .stat-words {
+      color: var(--ink);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .panel {
+      margin-top: 28px;
+      padding: clamp(20px, 3vw, 30px);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 22px;
+    }
+
+    .panel h2 {
+      margin: 6px 0 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+    }
+
+    .section-note {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .segmented {
+      display: inline-flex;
+      flex: 0 0 auto;
+      gap: 2px;
+      padding: 4px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface-2);
+    }
+
+    .seg-btn {
+      padding: 7px 13px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .seg-btn:hover {
+      color: var(--ink);
+    }
+
+    .seg-btn.is-active {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .chart-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .chart-card {
+      min-width: 0;
+      margin: 0;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface-2);
+    }
+
+    .chart-card figcaption {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .chart-card h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+
+    .chart-card figcaption p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .chart {
+      position: relative;
+      min-width: 0;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 0 4px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: opacity 0.15s ease, border-color 0.15s ease;
+    }
+
+    .legend-item:hover {
+      border-color: var(--line-strong);
+    }
+
+    .legend-item.is-off {
+      opacity: 0.42;
+    }
+
+    .legend-item.is-off .legend-label {
+      text-decoration: line-through;
+    }
+
+    .legend-total {
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chart-plot {
+      min-height: 300px;
+    }
+
+    .chart-fallback,
+    .chart-empty {
+      margin: 0;
+      padding: 18px 8px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .chart-svg text {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      fill: var(--muted);
+    }
+
+    .chart-svg .y-label {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .grid-line {
+      stroke: var(--line);
+      stroke-width: 1;
+    }
+
+    .axis-line {
+      stroke: var(--line-strong);
+      stroke-width: 1;
+    }
+
+    .band-highlight {
+      fill: var(--band);
+      pointer-events: none;
+    }
+
+    .series-bar {
+      fill: var(--series-color);
+      opacity: 0.93;
+      pointer-events: none;
+    }
+
+    .series-line {
+      fill: none;
+      stroke: var(--series-color);
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      pointer-events: none;
+    }
+
+    .series-point {
+      fill: var(--series-color);
+      stroke: var(--surface-2);
+      stroke-width: 1.5;
+      pointer-events: none;
+    }
+
+    .chart-overlay {
+      fill: transparent;
+      pointer-events: all;
+      cursor: crosshair;
+    }
+
+    .chart-tooltip {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 5;
+      min-width: 148px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--tooltip-bg);
+      color: var(--tooltip-ink);
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.22);
+      font-size: 0.78rem;
+      line-height: 1.45;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.12s ease;
+    }
+
+    .chart-tooltip.is-visible {
+      opacity: 1;
+    }
+
+    .tooltip-title {
+      margin-bottom: 5px;
+      font-weight: 700;
+    }
+
+    .tooltip-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tooltip-row + .tooltip-row {
+      margin-top: 3px;
+    }
+
+    .tooltip-label {
+      flex: 1;
+    }
+
+    .tooltip-value {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chart-footnote {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 0.75rem;
+    }
+
+    .noscript {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+
+    table {
+      width: 100%;
+      min-width: 580px;
+      border-collapse: collapse;
+    }
+
+    thead th {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line-strong);
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-align: right;
+      text-transform: uppercase;
+    }
+
+    thead th:first-child,
+    tbody th,
+    tfoot th {
+      text-align: left;
+    }
+
+    tbody th,
+    tbody td,
+    tfoot th,
+    tfoot td {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--line);
+      font-variant-numeric: tabular-nums;
+    }
+
+    tbody th {
+      font-weight: 600;
+    }
+
+    tbody td,
+    tfoot td {
+      text-align: right;
+    }
+
+    tbody tr:hover {
+      background: var(--hover);
+    }
+
+    tfoot th,
+    tfoot td {
+      border-top: 1px solid var(--line-strong);
+      border-bottom: 0;
+      font-weight: 700;
+    }
+
+    .notes {
+      margin: 10px 0 0;
+      padding-left: 1.2em;
+      color: var(--muted);
+      font-size: 0.87rem;
+      line-height: 1.8;
+    }
+
+    .notes li + li {
+      margin-top: 4px;
+    }
+
+    .notes a {
+      color: var(--ink);
+      overflow-wrap: anywhere;
+      text-underline-offset: 2px;
+    }
+
+    .notes ol {
+      margin: 4px 0 0;
+      padding-left: 1.4em;
+    }
+
+    code {
+      padding: 1px 5px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: var(--surface-2);
+      color: var(--ink);
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      font-size: 0.88em;
+    }
+
+    .site-footer {
+      margin-top: 58px;
+      padding: 24px 0 38px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .footer-inner p {
+      margin: 0;
+    }
+
+    .footer-inner a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .footer-inner a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 1100px) {
+      .stat-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 920px) {
+      .chart-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .stat-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap {
+        width: calc(100% - 32px);
+      }
+
+      .brand-copy span {
+        display: none;
+      }
+
+      .header-inner {
+        padding-block: 10px;
+      }
+
+      .section-head {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .panel,
+      .cover-showcase {
+        border-radius: 16px;
+      }
+
+      .cover-showcase figcaption {
+        padding-inline: 16px;
+      }
+
+      .chart-card {
+        padding: 12px;
+      }
+
+      .stat-card {
+        padding: 18px 16px 15px;
+      }
+
+      .stat-en {
+        display: none;
+      }
+
+      .stat-value {
+        font-size: 2.1rem;
+      }
+
+      table {
+        min-width: 0;
+        font-size: 0.8rem;
+      }
+
+      thead th,
+      tbody th,
+      tbody td,
+      tfoot th,
+      tfoot td {
+        padding: 8px 6px;
+      }
+
+      thead th {
+        font-size: 0.62rem;
+        letter-spacing: 0.04em;
+      }
+
+      thead th:first-child,
+      tbody th,
+      tfoot th {
+        padding-left: 10px;
+      }
+
+      thead th:last-child,
+      tbody td:last-child,
+      tfoot td:last-child {
+        padding-right: 10px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .stat-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="wmybook 年度数据索引首页">
+        <span class="brand-mark" aria-hidden="true">王</span>
+        <span class="brand-copy">
+          <strong>WMYBOOK</strong>
+          <span>年度数据索引</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="站点导航">
+        <a class="nav-link" href="https://github.com/taizihuang/wmybook">GitHub</a>
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="切换到深色模式" title="切换主题">
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 7 7 0 1 0 20.5 14.5Z"></path>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero">
+      <p class="eyebrow">WMYBOOK · DATA INDEX</p>
+      <h1>《文集》与《访谈》</h1>
+      <p class="lede">
+        从 2014 年的第一篇文章到最新的访谈与后注，按年份查看文章、后注、访谈、留言与回复的数量变化，观察《文集》与《访谈》的写作、出版与讨论节奏。
+      </p>
+      <div class="hero-meta">
+        <span class="chip">版本 v{{VERSION}}</span>
+        <span class="chip">数据截至 {{LATEST_DATE}}</span>
+        <span class="chip">article.json · annotation.json · transcript_data.pkl · comment.pkl</span>
+      </div>
+    </section>
+
+    <figure class="cover-showcase">
+      <img
+        src="covers/truth-and-logic_set.png"
+        width="2390"
+        height="1726"
+        loading="lazy"
+        decoding="async"
+        alt="《事实与逻辑》两卷本封面：左侧为《王孟源文集》，右侧为《王孟源访谈》。"
+      >
+      <figcaption>
+        <span class="kicker">COVERS</span>
+        <span>《事实与逻辑》文集与访谈两卷本封面</span>
+      </figcaption>
+    </figure>
+
+    <section class="stat-grid" aria-label="累计统计">
+      <article class="stat-card s-articles">
+        <div class="stat-label">
+          <span class="series-dot" aria-hidden="true"></span>
+          文章
+          <span class="stat-en">ARTICLES</span>
+        </div>
+        <div class="stat-value">{{TOTAL_ARTICLES}}</div>
+        <p class="stat-meta">{{YEAR_SPAN}} · <strong class="stat-words">{{ARTICLE_CHARACTERS}} 字</strong></p>
+      </article>
+      <article class="stat-card s-annotations">
+        <div class="stat-label">
+          <span class="series-dot" aria-hidden="true"></span>
+          后注
+          <span class="stat-en">ANNOTATIONS</span>
+        </div>
+        <div class="stat-value">{{TOTAL_ANNOTATIONS}}</div>
+        <p class="stat-meta">{{ARTICLES_ANNOTATED}} 篇文章附有后注</p>
+      </article>
+      <article class="stat-card s-transcripts">
+        <div class="stat-label">
+          <span class="series-dot" aria-hidden="true"></span>
+          访谈
+          <span class="stat-en">TRANSCRIPTS</span>
+        </div>
+        <div class="stat-value">{{TOTAL_TRANSCRIPTS}}</div>
+        <p class="stat-meta">{{TRANSCRIPT_YEAR_SPAN}} · <strong class="stat-words">{{TRANSCRIPT_CHARACTERS}} 字</strong></p>
+      </article>
+      <article class="stat-card s-comments">
+        <div class="stat-label">
+          <span class="series-dot" aria-hidden="true"></span>
+          留言
+          <span class="stat-en">COMMENTS</span>
+        </div>
+        <div class="stat-value">{{TOTAL_COMMENTS}}</div>
+        <p class="stat-meta">{{TOTAL_COMMENTS_WITH_REPLIES}} 条有回复</p>
+      </article>
+      <article class="stat-card s-replies">
+        <div class="stat-label">
+          <span class="series-dot" aria-hidden="true"></span>
+          回复
+          <span class="stat-en">REPLIES</span>
+        </div>
+        <div class="stat-value">{{TOTAL_REPLIES}}</div>
+        <p class="stat-meta">{{REPLIES_FALLBACK}} 条按留言日期计</p>
+      </article>
+    </section>
+
+    <section class="panel" aria-labelledby="yearly-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker">TIMELINE</p>
+          <h2 id="yearly-title">年度统计</h2>
+          <p class="section-note">点击图例切换系列，悬停查看具体数值。</p>
+        </div>
+        <div class="segmented" role="group" aria-label="图表类型">
+          <button type="button" class="seg-btn is-active" data-chart-type="bar" aria-pressed="true">柱状图</button>
+          <button type="button" class="seg-btn" data-chart-type="line" aria-pressed="false">折线图</button>
+        </div>
+      </div>
+      <div class="chart-grid">
+        <figure class="chart-card">
+          <figcaption>
+            <h3>出版</h3>
+            <p>文章、后注与访谈</p>
+          </figcaption>
+          <div class="chart" id="chart-publishing">
+            <p class="chart-fallback">图表需要 JavaScript。</p>
+          </div>
+        </figure>
+        <figure class="chart-card">
+          <figcaption>
+            <h3>互动</h3>
+            <p>留言与回复</p>
+          </figcaption>
+          <div class="chart" id="chart-discussion">
+            <p class="chart-fallback">图表需要 JavaScript。</p>
+          </div>
+          <p class="chart-footnote">回复日期为空时，按留言日期归年。</p>
+        </figure>
+      </div>
+      <noscript>
+        <p class="noscript">图表需要启用 JavaScript；下方“年度明细”表格包含完整的年度数据。</p>
+      </noscript>
+    </section>
+
+    <section class="panel" aria-labelledby="table-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker">DATA TABLE</p>
+          <h2 id="table-title">年度明细</h2>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">文章、后注、访谈、留言与回复的年度数量</caption>
+          <thead>
+            <tr>
+              <th scope="col">年份</th>
+              <th scope="col">文章</th>
+              <th scope="col">后注</th>
+              <th scope="col">访谈</th>
+              <th scope="col">留言</th>
+              <th scope="col">回复</th>
+            </tr>
+          </thead>
+          <tbody>
+{{YEAR_ROWS}}
+          </tbody>
+          <tfoot>
+{{TOTAL_ROW}}
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="notes-title">
+      <p class="kicker">NOTES</p>
+      <h2 id="notes-title">统计口径</h2>
+      <ul class="notes">
+        <li>文章按发布日期归年，后注按后注日期归年，访谈按访谈日期归年，留言按留言日期归年，回复按最新回复日期归年。</li>
+        <li>回复日期为空（NaT）时，使用留言日期作为回复日期；共 {{REPLIES_FALLBACK}} 条。</li>
+        <li>回复按回复内容非空的留言条目计数；一个留言条目对应一条回复记录。</li>
+        <li>文章、后注和访谈来自 <code>article.json</code>、<code>annotation.json</code>、<code>transcript_data.pkl</code> 全量记录。</li>
+        <li>留言与回复来自 <code>comment.pkl</code> 全量记录，其中 {{COMMENTS_DELETED}} 条留言在数据中标记为已删除。</li>
+        <li>字数按去除 HTML 标签与空白字符后的字符数统计；文章字数为 <code>article.json</code> 正文、<code>annotation.json</code> 后注正文与 <code>comment.pkl</code> 中作者回复正文的总和；访谈字数计提取后的访谈正文。</li>
+      </ul>
+    </section>
+
+    <section class="panel" aria-labelledby="revisions-title">
+      <p class="kicker">REVISIONS</p>
+      <h2 id="revisions-title">修订说明</h2>
+      <ul class="notes">
+        <li>Google Drive 下载地址：<a href="https://drive.google.com/drive/folders/1eLq7tAwzfFbfsQbgb4nA7WzRbaSCLOxR">https://drive.google.com/drive/folders/1eLq7tAwzfFbfsQbgb4nA7WzRbaSCLOxR</a></li>
+        <li>欢迎读者提供意见或者建议，最重要的是反馈内容缺失、格式错误的信息。反馈渠道：
+          <ol>
+            <li>提 issue（<a href="https://github.com/taizihuang/wmybook/issues">https://github.com/taizihuang/wmybook/issues</a>）</li>
+            <li>Google Drive 中的《勘误说明》</li>
+          </ol>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>wmybook · 《文集》与《访谈》数据索引</p>
+      <p><a href="https://github.com/taizihuang/wmybook">GitHub</a></p>
+    </div>
+  </footer>
+
+  <script id="stats-data" type="application/json">{{STATS_JSON}}</script>
+  <script>
+    (function () {
+      'use strict';
+
+      var dataNode = document.getElementById('stats-data');
+      if (!dataNode) {
+        return;
+      }
+      var DATA = JSON.parse(dataNode.textContent);
+      var numberFormat = new Intl.NumberFormat('zh-CN');
+
+      var seriesMeta = {
+        articles: { label: '文章' },
+        annotations: { label: '后注' },
+        transcripts: { label: '访谈' },
+        comments: { label: '留言' },
+        replies: { label: '回复' }
+      };
+
+      var state = {
+        type: 'bar',
+        visibility: {
+          publishing: { articles: true, annotations: true, transcripts: true },
+          discussion: { comments: true, replies: true }
+        }
+      };
+
+      function niceScale(maxValue) {
+        if (!(maxValue > 0)) {
+          return { max: 1, step: 1 };
+        }
+        var rough = maxValue / 4;
+        var magnitude = Math.pow(10, Math.floor(Math.log10(rough)));
+        var normalized = rough / magnitude;
+        var step;
+        if (normalized <= 1) {
+          step = magnitude;
+        } else if (normalized <= 2) {
+          step = 2 * magnitude;
+        } else if (normalized <= 2.5) {
+          step = 2.5 * magnitude;
+        } else if (normalized <= 5) {
+          step = 5 * magnitude;
+        } else {
+          step = 10 * magnitude;
+        }
+        return { max: Math.ceil(maxValue / step) * step, step: step };
+      }
+
+      var svgNamespace = 'http://www.w3.org/2000/svg';
+
+      function svgElement(name, attributes) {
+        var element = document.createElementNS(svgNamespace, name);
+        Object.keys(attributes || {}).forEach(function (key) {
+          element.setAttribute(key, attributes[key]);
+        });
+        return element;
+      }
+
+      function YearChart(root, config) {
+        this.root = root;
+        this.config = config;
+        this.visible = state.visibility[config.id];
+        this.legend = document.createElement('div');
+        this.legend.className = 'chart-legend';
+        this.plot = document.createElement('div');
+        this.plot.className = 'chart-plot';
+        this.tooltip = document.createElement('div');
+        this.tooltip.className = 'chart-tooltip';
+        this.tooltip.setAttribute('aria-hidden', 'true');
+        this.buttons = {};
+        this.lastWidth = 0;
+        this.frame = 0;
+
+        root.replaceChildren(this.legend, this.plot, this.tooltip);
+        this.buildLegend();
+        this.draw();
+
+        if ('ResizeObserver' in window) {
+          var chart = this;
+          this.resizeObserver = new ResizeObserver(function () {
+            chart.scheduleDraw();
+          });
+          this.resizeObserver.observe(root);
+        } else {
+          var fallbackChart = this;
+          window.addEventListener('resize', function () {
+            fallbackChart.scheduleDraw();
+          });
+        }
+      }
+
+      YearChart.prototype.scheduleDraw = function () {
+        var chart = this;
+        if (this.frame) {
+          return;
+        }
+        this.frame = requestAnimationFrame(function () {
+          chart.frame = 0;
+          if (chart.plot.clientWidth !== chart.lastWidth) {
+            chart.draw();
+          }
+        });
+      };
+
+      YearChart.prototype.buildLegend = function () {
+        var chart = this;
+        this.config.series.forEach(function (series) {
+          var button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'legend-item';
+          button.dataset.series = series.key;
+
+          var dot = document.createElement('span');
+          dot.className = 'series-dot s-' + series.key;
+          dot.setAttribute('aria-hidden', 'true');
+          var label = document.createElement('span');
+          label.className = 'legend-label';
+          label.textContent = seriesMeta[series.key].label;
+          var total = document.createElement('span');
+          total.className = 'legend-total';
+          total.textContent = numberFormat.format(series.total);
+
+          button.append(dot, label, total);
+          button.addEventListener('click', function () {
+            chart.visible[series.key] = !chart.visible[series.key];
+            chart.updateLegend();
+            chart.draw();
+          });
+          chart.buttons[series.key] = button;
+          chart.legend.append(button);
+        });
+        this.updateLegend();
+      };
+
+      YearChart.prototype.updateLegend = function () {
+        var chart = this;
+        this.config.series.forEach(function (series) {
+          var button = chart.buttons[series.key];
+          var visible = Boolean(chart.visible[series.key]);
+          button.classList.toggle('is-off', !visible);
+          button.setAttribute('aria-pressed', String(visible));
+        });
+      };
+
+      YearChart.prototype.visibleSeries = function () {
+        var chart = this;
+        return this.config.series.filter(function (series) {
+          return chart.visible[series.key];
+        });
+      };
+
+      YearChart.prototype.draw = function () {
+        var width = Math.max(260, this.plot.clientWidth || this.root.clientWidth || 560);
+        this.lastWidth = width;
+        var visible = this.visibleSeries();
+        this.plot.replaceChildren();
+        this.hideTooltip();
+
+        if (!visible.length) {
+          var empty = document.createElement('p');
+          empty.className = 'chart-empty';
+          empty.textContent = '请至少选择一个系列。';
+          this.plot.append(empty);
+          return;
+        }
+
+        var compact = width < 560;
+        var height = compact ? 330 : 300;
+        var margin = {
+          top: 18,
+          right: 12,
+          bottom: compact ? 54 : 34,
+          left: 46
+        };
+        var plotWidth = width - margin.left - margin.right;
+        var plotHeight = height - margin.top - margin.bottom;
+        var labels = this.config.labels;
+        var count = labels.length;
+        var maxValue = Math.max.apply(null, visible.flatMap(function (series) {
+          return series.values;
+        }));
+        var scale = niceScale(maxValue);
+        var tickCount = Math.round(scale.max / scale.step);
+        var bandWidth = plotWidth / count;
+
+        var svg = svgElement('svg', {
+          class: 'chart-svg',
+          viewBox: '0 0 ' + width + ' ' + height,
+          role: 'img',
+          'aria-label': this.config.ariaLabel
+        });
+
+        for (var tick = 0; tick <= tickCount; tick += 1) {
+          var tickValue = tick * scale.step;
+          var tickY = margin.top + plotHeight - (tickValue / scale.max) * plotHeight;
+          svg.append(svgElement('line', {
+            class: 'grid-line',
+            x1: margin.left,
+            x2: margin.left + plotWidth,
+            y1: tickY,
+            y2: tickY
+          }));
+          var yLabel = svgElement('text', {
+            class: 'y-label',
+            x: margin.left - 8,
+            y: tickY + 4,
+            'text-anchor': 'end'
+          });
+          yLabel.textContent = numberFormat.format(tickValue);
+          svg.append(yLabel);
+        }
+
+        labels.forEach(function (label, index) {
+          var x = margin.left + (index + 0.5) * bandWidth;
+          var y = margin.top + plotHeight + (compact ? 16 : 20);
+          var text = svgElement('text', {
+            class: 'x-label',
+            x: x,
+            y: y,
+            'text-anchor': compact ? 'end' : 'middle'
+          });
+          if (compact) {
+            text.setAttribute('transform', 'rotate(-40 ' + x + ' ' + y + ')');
+          }
+          text.textContent = label;
+          svg.append(text);
+        });
+
+        svg.append(svgElement('line', {
+          class: 'axis-line',
+          x1: margin.left,
+          x2: margin.left + plotWidth,
+          y1: margin.top + plotHeight,
+          y2: margin.top + plotHeight
+        }));
+
+        var band = svgElement('rect', {
+          class: 'band-highlight',
+          x: margin.left,
+          y: margin.top,
+          width: bandWidth,
+          height: plotHeight,
+          rx: 4
+        });
+        band.style.opacity = '0';
+        svg.append(band);
+
+        if (state.type === 'bar') {
+          var seriesCount = visible.length;
+          var groupWidth = bandWidth * 0.68;
+          var gap = Math.min(3, groupWidth * 0.08);
+          var barWidth = Math.max(2, (groupWidth - gap * (seriesCount - 1)) / seriesCount);
+          labels.forEach(function (_, index) {
+            var center = margin.left + (index + 0.5) * bandWidth;
+            var groupStart = center - groupWidth / 2;
+            visible.forEach(function (series, seriesIndex) {
+              var value = series.values[index];
+              var barHeight = (value / scale.max) * plotHeight;
+              if (barHeight <= 0) {
+                return;
+              }
+              svg.append(svgElement('rect', {
+                class: 'series-bar s-' + series.key,
+                x: groupStart + seriesIndex * (barWidth + gap),
+                y: margin.top + plotHeight - barHeight,
+                width: barWidth,
+                height: barHeight,
+                rx: Math.min(2, barWidth / 2)
+              }));
+            });
+          });
+        } else {
+          visible.forEach(function (series) {
+            var points = series.values.map(function (value, index) {
+              return {
+                x: margin.left + (index + 0.5) * bandWidth,
+                y: margin.top + plotHeight - (value / scale.max) * plotHeight
+              };
+            });
+            if (points.length) {
+              var path = points.map(function (point, index) {
+                return (index === 0 ? 'M' : 'L') + point.x.toFixed(2) + ' ' + point.y.toFixed(2);
+              }).join(' ');
+              svg.append(svgElement('path', {
+                class: 'series-line s-' + series.key,
+                d: path
+              }));
+            }
+            points.forEach(function (point) {
+              svg.append(svgElement('circle', {
+                class: 'series-point s-' + series.key,
+                cx: point.x,
+                cy: point.y,
+                r: 3.25
+              }));
+            });
+          });
+        }
+
+        var overlay = svgElement('rect', {
+          class: 'chart-overlay',
+          x: margin.left,
+          y: margin.top,
+          width: plotWidth,
+          height: plotHeight
+        });
+        svg.append(overlay);
+        this.plot.append(svg);
+
+        var chart = this;
+        function showAt(event, rawIndex) {
+          var index = Math.min(count - 1, Math.max(0, rawIndex));
+          band.setAttribute('x', margin.left + index * bandWidth);
+          band.style.opacity = '1';
+          chart.showTooltip(index, event, visible);
+        }
+
+        overlay.addEventListener('pointermove', function (event) {
+          var rect = overlay.getBoundingClientRect();
+          var ratio = rect.width > 0 ? (event.clientX - rect.left) / rect.width : 0;
+          showAt(event, Math.floor(ratio * count));
+        });
+        overlay.addEventListener('pointerleave', function () {
+          band.style.opacity = '0';
+          chart.hideTooltip();
+        });
+      };
+
+      YearChart.prototype.showTooltip = function (index, event, visible) {
+        var rows = visible.map(function (series) {
+          return '<div class="tooltip-row">'
+            + '<span class="series-dot s-' + series.key + '" aria-hidden="true"></span>'
+            + '<span class="tooltip-label">' + seriesMeta[series.key].label + '</span>'
+            + '<strong class="tooltip-value">'
+            + numberFormat.format(series.values[index])
+            + '</strong></div>';
+        }).join('');
+        this.tooltip.innerHTML = '<div class="tooltip-title">'
+          + this.config.labels[index]
+          + '</div>'
+          + rows;
+        this.tooltip.classList.add('is-visible');
+        this.tooltip.setAttribute('aria-hidden', 'false');
+
+        var rootRect = this.root.getBoundingClientRect();
+        var offsetX = 14;
+        var offsetY = 14;
+        var left = event.clientX - rootRect.left + offsetX;
+        var top = event.clientY - rootRect.top + offsetY;
+        var tipWidth = this.tooltip.offsetWidth;
+        var tipHeight = this.tooltip.offsetHeight;
+        if (left + tipWidth > rootRect.width - 6) {
+          left = event.clientX - rootRect.left - tipWidth - offsetX;
+        }
+        if (top + tipHeight > rootRect.height - 6) {
+          top = event.clientY - rootRect.top - tipHeight - offsetY;
+        }
+        this.tooltip.style.left = Math.max(6, left) + 'px';
+        this.tooltip.style.top = Math.max(6, top) + 'px';
+      };
+
+      YearChart.prototype.hideTooltip = function () {
+        this.tooltip.classList.remove('is-visible');
+        this.tooltip.setAttribute('aria-hidden', 'true');
+      };
+
+      var years = DATA.years.map(String);
+      var publishingConfig = {
+        id: 'publishing',
+        labels: years,
+        ariaLabel: '文章、后注与访谈的年度数量',
+        series: [
+          {
+            key: 'articles',
+            values: DATA.series.articles,
+            total: DATA.totals.articles
+          },
+          {
+            key: 'annotations',
+            values: DATA.series.annotations,
+            total: DATA.totals.annotations
+          },
+          {
+            key: 'transcripts',
+            values: DATA.series.transcripts,
+            total: DATA.totals.transcripts
+          }
+        ]
+      };
+      var discussionConfig = {
+        id: 'discussion',
+        labels: years,
+        ariaLabel: '留言与回复的年度数量',
+        series: [
+          {
+            key: 'comments',
+            values: DATA.series.comments,
+            total: DATA.totals.comments
+          },
+          {
+            key: 'replies',
+            values: DATA.series.replies,
+            total: DATA.totals.replies
+          }
+        ]
+      };
+
+      var charts = [
+        new YearChart(document.getElementById('chart-publishing'), publishingConfig),
+        new YearChart(document.getElementById('chart-discussion'), discussionConfig)
+      ];
+
+      var typeButtons = Array.prototype.slice.call(
+        document.querySelectorAll('[data-chart-type]')
+      );
+      typeButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          state.type = button.dataset.chartType;
+          typeButtons.forEach(function (item) {
+            var active = item === button;
+            item.classList.toggle('is-active', active);
+            item.setAttribute('aria-pressed', String(active));
+          });
+          charts.forEach(function (chart) {
+            chart.draw();
+          });
+        });
+      });
+
+      var themeButton = document.getElementById('theme-toggle');
+      if (themeButton) {
+        var updateThemeButton = function () {
+          var dark = document.documentElement.dataset.theme === 'dark';
+          var label = dark ? '切换到浅色模式' : '切换到深色模式';
+          themeButton.setAttribute('aria-label', label);
+          themeButton.setAttribute('title', label);
+        };
+        updateThemeButton();
+        themeButton.addEventListener('click', function () {
+          var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+          document.documentElement.dataset.theme = next;
+          try {
+            localStorage.setItem('wmybook-theme', next);
+          } catch (error) {}
+          updateThemeButton();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
