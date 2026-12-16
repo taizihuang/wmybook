@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 
 import pandas as pd
+from bs4 import BeautifulSoup
 
 from wmybook.site import collect_stats, write_index
 
@@ -125,8 +126,22 @@ class SiteStatsTests(unittest.TestCase):
             page,
         )
         self.assertIn("https://github.com/taizihuang/wmybook/issues", page)
-        self.assertIn("Google Drive 中的《勘误说明》", page)
+        self.assertIn("中的《勘误说明》", page)
         self.assertNotIn("{{", page)
+
+        soup = BeautifulSoup(page, "html.parser")
+        nav_links = soup.select("nav.SITE_NAV a")
+        self.assertEqual(
+            [link.get_text(strip=True) for link in nav_links],
+            ["首页", "最新回复", "最新访谈", "博客搜索", "文集与访谈"],
+        )
+        self.assertEqual(
+            soup.select_one("nav.SITE_NAV a[aria-current='page']")["href"], "./"
+        )
+        self.assertIsNotNone(
+            soup.select_one("main.BODY header.PAGE_HEADER h1.PAGE_TITLE")
+        )
+        self.assertIsNotNone(soup.select_one("a.BACK_TOP"))
 
 
 if __name__ == "__main__":
